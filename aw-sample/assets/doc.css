@@ -54,3 +54,6 @@ pre{background:#14171a;color:#e6e9ec;padding:16px;overflow-x:auto;font-size:14px
 .apx .tall img{max-width:300px}
 @media(max-width:800px){.fnd dl{grid-template-columns:1fr}.fnd dt{border-bottom:0;padding-bottom:0}.fnd dd{border-top:0;padding-top:2px}.apx{grid-template-columns:1fr}}
 @media(max-width:600px){.sum,.sum tbody,.sum tr,.sum th,.sum td{display:block}.sum thead{display:none}.sum tr{border-top:1px solid var(--line);padding:10px 0}.sum th,.sum td{border-top:0;padding:2px 0}.sum th:before{content:"Finding "}.sum td:nth-of-type(2):before{content:"Tied to: "}.sum td:nth-of-type(3):before{content:"Effort: "}}
+header.doc h1{overflow-wrap:anywhere}
+header.doc h1{font-size:clamp(27px,8.4vw,64px)}
+.apx>*{min-width:0}.apx img{max-width:100%}.fnd h3,.fnd dd{overflow-wrap:anywhere}.apx .tall img{width:auto}
