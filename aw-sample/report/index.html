@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Site health report | Concept preview for AirGuard Windows</title>
+<meta name="description" content="A passive site health report for airguardwindows.com, prepared by Oak & Pine Web.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Archivo';font-style:normal;font-weight:600 900;font-display:swap;src:url(../fonts/Archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/HankenGrotesk.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<link rel="stylesheet" href="../assets/doc.css">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<aside class="banner" aria-label="Preview notice">Concept preview prepared by Oak &amp; Pine for AirGuard Windows. Not the official AirGuard site.</aside>
+<header class="doc"><div class="wrap"><p class="tag">Oak &amp; Pine Web &middot; Site health report &middot; December 4, 2026</p><h1>Site health report: airguardwindows.com</h1>
+<p>Seven things we noticed that touch calls, bids or risk, each with evidence, the cost, the fix and the hours. Everything was checked from the outside, using public pages and public DNS. We logged in nowhere, tested nothing actively and sent nothing.</p></div></header>
+<main id="main">
+<section><div class="wrap"><h2>At a glance</h2>
+<table class="sum"><thead><tr><th scope="col">#</th><th scope="col">What we noticed</th><th scope="col">Tied to</th><th scope="col">Effort</th></tr></thead><tbody><tr><th scope="row">1</th><td>Email that looks like it comes from AirGuard can be sent by anyone</td><td>Calls</td><td>1 to 2 hours, plus a review of reports a month later</td></tr><tr><th scope="row">2</th><td>A second public site, airguardwindows.pages.dev, says different things from the main one</td><td>Risk</td><td>1 to 2 hours, longer if a developer must be contacted</td></tr><tr><th scope="row">3</th><td>No analytics tag we can see, so calls and form sends cannot be traced to a page</td><td>Bids</td><td>2 hours</td></tr><tr><th scope="row">4</th><td>Phone and address data disagree between the site’s code and its listings</td><td>Calls</td><td>2 hours</td></tr><tr><th scope="row">5</th><td>On a phone the site is slow, and the floating menu covers text</td><td>Bids</td><td>3 to 5 hours</td></tr><tr><th scope="row">6</th><td>Project proof is hard to find, quote or check</td><td>Bids</td><td>8 to 12 hours for four project pages and the cleanup</td></tr><tr><th scope="row">7</th><td>AI search names competitors and mostly not AirGuard</td><td>Bids</td><td>5 to 7 hours</td></tr></tbody></table></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Findings</h2>
+<article class="fnd" id="f1"><p class="tagline">Finding 1 &middot; tied to calls</p><h3>Email that looks like it comes from AirGuard can be sent by anyone</h3><dl><dt>What we noticed</dt><dd><p>We looked up the public DNS records for airguardwindows.com on two resolvers (Google and Cloudflare). Mail is on Google Workspace. We found no SPF record, no DMARC record, and no DKIM key at the standard Google selector or 12 other common names (a DKIM key can sit under a name we did not try).</p></dd><dt>Why it matters</dt><dd>Without these records, nothing tells a receiving mail server to reject a message that only claims to be from mike@airguardwindows.com. A fake proposal or invoice email sent to a board or managing agent, or real mail landing in spam, can cost trust and bids.</dd><dt>The fix</dt><dd>Publish an SPF record for Google, switch on DKIM signing in Google Workspace, and add a DMARC record that starts in monitoring mode and tightens after a few weeks of reports.</dd><dt>Effort</dt><dd>1 to 2 hours, plus a review of reports a month later</dd></dl></article>
+<article class="fnd" id="f2"><p class="tagline">Finding 2 &middot; tied to risk</p><h3>A second public site, airguardwindows.pages.dev, says different things from the main one</h3><dl><dt>What we noticed</dt><dd><p>We noticed a second public site at airguardwindows.pages.dev that presents itself as AirGuard, with Mike’s phone, email and photos of a Con Edison certificate and an award ceremony. We do not know who built it. Its page tells search engines to index it, with airguardwindows.com named as the canonical address. It says “Award-winning”, and states four 37-story towers and 6,000 windows at Waterside, where Glass Magazine reported three 37-story towers, one 34-story tower and 6,651 windows.</p><p>Its inquiry form (name, organization, email, phone, project type, message) is wired to send to mike@airguardwindows.com through a third-party form service, and its “Ask ARIA” chat assistant sends visitor text to a third-party AI service. Its counters start at 0. We read the public page code only and did not type into or submit anything.</p></dd><dt>Why it matters</dt><dd>If this site is yours or a developer’s, two sites now describe AirGuard differently, and a board or architect who finds both will see numbers that do not match. If it is not yours, people may contact a site you do not control, and its claims appear to come from you.</dd><dt>The fix</dt><dd>Find out who built it. Decide which site is the real one, make the facts match (Waterside counts, the award wording), and check that inquiries from the form reach you. Remove or redirect the other.</dd><dt>Effort</dt><dd>1 to 2 hours, longer if a developer must be contacted</dd></dl></article>
+<article class="fnd" id="f3"><p class="tagline">Finding 3 &middot; tied to bids</p><h3>No analytics tag we can see, so calls and form sends cannot be traced to a page</h3><dl><dt>What we noticed</dt><dd><p>The page source of the home, Projects and Contact pages has no Google Analytics 4, Google Tag Manager or Microsoft Clarity tag. Wix may keep its own built-in statistics in your Wix dashboard, which we cannot see.</p></dd><dt>Why it matters</dt><dd>Without a tag you cannot say which project page or search brought a call, or where phone visitors give up. Decisions about the site stay guesses.</dd><dt>The fix</dt><dd>Add GA4 and Clarity, and record taps on the phone number and email link as events. Check the result after a week.</dd><dt>Effort</dt><dd>2 hours</dd></dl></article>
+<article class="fnd" id="f4"><p class="tagline">Finding 4 &middot; tied to calls</p><h3>Phone and address data disagree between the site’s code and its listings</h3><dl><dt>What we noticed</dt><dd><p>The visible site says 718-225-0096 at 25-31 31st Street, Astoria 11102. The Wix-generated business data in the page code says 917-335-5262 at 31-25 31st Street, ZIP 11106. Blue Book lists a second number, (718) 225-0042. An unclaimed Birdeye listing shows 3.4 stars from 65 reviews and weekday hours of 9 to 6; we could not open your Google Business Profile to compare.</p></dd><dt>Why it matters</dt><dd>Maps, directories and AI answer tools read these fields. A wrong number or address sends a call to the wrong place or nowhere.</dd><dt>The fix</dt><dd>Pick one number, address and hours. Correct the Wix business data, Blue Book and Houzz, claim the Birdeye listing, and compare against your Google Business Profile.</dd><dt>Effort</dt><dd>2 hours</dd></dl></article>
+<article class="fnd" id="f5"><p class="tagline">Finding 5 &middot; tied to bids</p><h3>On a phone the site is slow, and the floating menu covers text</h3><dl><dt>What we noticed</dt><dd><p>In four Lighthouse mobile runs from our test machine, Largest Contentful Paint took 6.2, 6.8, 9.5 and 10.5 seconds against a 2.5-second target (performance 65 to 70, page weight 1.8 MB). Lab runs vary and ours are not a field measurement. On a 375-pixel phone screen the floating dot menu sits on top of the About Us text (appendix A).</p></dd><dt>Why it matters</dt><dd>A board member or manager opening the link on a phone between meetings may leave before the first photo appears, or not read the text under the menu.</dd><dt>The fix</dt><dd>Resize and compress the photos, load images below the first screen later, and hide the floating menu on phones.</dd><dt>Effort</dt><dd>3 to 5 hours</dd></dl></article>
+<article class="fnd" id="f6"><p class="tagline">Finding 6 &middot; tied to bids</p><h3>Project proof is hard to find, quote or check</h3><dl><dt>What we noticed</dt><dd><p>The Projects page names buildings and addresses (appendix C), but six of thirteen entries carry figures such as window counts or hours, seven give a name and address, and no project has a page of its own. Photos on the Projects page are labeled with short file names (for example “waterside2”). On the home page, 14 of 21 images have empty alt text and three read “Service Photo 1.jpg”, “Service Photo 2.jpg” and “Service Photo 3.jpg”. The footer reads © 2019 and the site has no privacy notice. No license, insurance or bonding detail appears anywhere we looked.</p></dd><dt>Why it matters</dt><dd>A board or architect comparing contractors looks for the building type, window count, schedule and who it was done for. They find less here than on competitor pages (Capri and Kenemax publish these for each project), and AI and search tools cannot quote what a page does not say.</dd><dt>The fix</dt><dd>Give each major project its own page with the same fields, write real alt text, update the footer year, add a short privacy notice, and show credentials once confirmed.</dd><dt>Effort</dt><dd>8 to 12 hours for four project pages and the cleanup</dd></dl></article>
+<article class="fnd" id="f7"><p class="tagline">Finding 7 &middot; tied to bids</p><h3>AI search names competitors and mostly not AirGuard</h3><dl><dt>What we noticed</dt><dd><p>We asked a web search tool three questions that a board or architect might ask AI search (we cannot run ChatGPT, Perplexity or Gemini here, so treat this as a proxy). AirGuard appeared for “best commercial window replacement contractor NYC”, through its Projects page and Waterside Plaza. It did not appear for “window replacement contractor for co-op buildings Manhattan” (Kenemax, Capri, Alex GC were named) or “Local Law 97 window replacement contractor NYC” (WindowFix, Kenemax, Alex GC).</p></dd><dt>Why it matters</dt><dd>People who ask these questions get a short list of names. A contractor with no page on co-ops or Local Law 97 is not on it.</dd><dt>The fix</dt><dd>Add a Local Law 97 guide for boards, add pages for co-op work, and clean up the Google Business Profile. These build on finding 6.</dd><dt>Effort</dt><dd>5 to 7 hours</dd></dl></article>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Checks that came back clean</h2>
+<ul class="clean">
+<li><b>Search crawlers.</b> The live robots.txt allows all crawlers, including Googlebot, Bingbot and OAI-SearchBot (only PetalBot is blocked), and a sitemap exists.</li>
+<li><b>Menu links.</b> “About Us”, “Our Services” and “Project Highlights” point to the home page but scroll to their sections. They work.</li>
+<li><b>Lighthouse accessibility, best practices and SEO.</b> All three scored 100 on the home page. The axe checker flagged five light-colored text spots over photos as contrast; we looked at them and the desktop text is readable, but a person should confirm on a phone.</li>
+<li><b>Layout stability.</b> Cumulative layout shift was 0.003, well inside the 0.1 target. Blocking time was 20 to 150 ms.</li>
+<li><b>Titles and descriptions.</b> Present on the home, Projects and Contact pages.</li></ul></div></section>
+<section class="next"><div class="wrap"><h2>Where we looked and where we could not</h2>
+<p>We could not open Google Business Profile (it needs a signed-in browser), run ChatGPT, Perplexity or Gemini, or see Wix’s private dashboard. Lighthouse figures come from our machine and move between runs. We give no legal advice and make no claim about how anyone is using the data on the pages we read.</p></div></section>
+<section><div class="wrap"><h2>Appendix: screenshots and records</h2>
+<div class="apx">
+<figure class="tall"><img src="../assets/ev-mobile-overlap.webp" width="375" height="812" loading="lazy" alt="The live AirGuard site on a 375-pixel phone, with the floating menu drawn over the About Us text"><figcaption><b>A.</b> Finding 5. Live site at 375 px wide: the floating menu (Home, About Us, Our Services, Project Highlights, Footer) covers the About Us paragraph.</figcaption></figure>
+<figure><img src="../assets/ev-pagesdev.webp" width="900" height="562" loading="lazy" alt="Top of the page at airguardwindows.pages.dev, showing the phone and email of AirGuard Windows and the line Award-winning commercial window replacement"><figcaption><b>B.</b> Finding 2. The page at airguardwindows.pages.dev, captured December 4, 2026. Not ours.</figcaption></figure>
+<figure><img src="../assets/ev-projects.webp" width="900" height="984" loading="lazy" alt="The live Projects page showing Edison Lofts, Bella Vista Apartments and Byron Place Condos with their addresses"><figcaption><b>C.</b> Finding 6. The live Projects page names buildings and addresses; Byron Place has one line of detail.</figcaption></figure>
+<figure><img src="../assets/ev-desktop-about.webp" width="900" height="562" loading="lazy" alt="The live AirGuard site on a desktop screen, About Us section with readable white text over a grayscale photo"><figcaption><b>D.</b> Clean check. On desktop the About Us text over the photo is readable.</figcaption></figure>
+</div>
+<h3 style="margin-top:32px">E. Finding 1: public DNS records, December 4, 2026</h3>
+<pre tabindex="0"># Passive public DNS lookups via dns.google (Google Public DNS JSON API), 2026-12-04 11:29 ET
+--- MX airguardwindows.com
+   10 alt3.aspmx.l.google.com.
+   1 aspmx.l.google.com.
+   10 alt4.aspmx.l.google.com.
+   5 alt1.aspmx.l.google.com.
+   5 alt2.aspmx.l.google.com.
+--- TXT airguardwindows.com
+   (none; status 0)
+--- NS airguardwindows.com
+   ns-cloud-b1.googledomains.com.
+   ns-cloud-b2.googledomains.com.
+   ns-cloud-b4.googledomains.com.
+   ns-cloud-b3.googledomains.com.
+--- TXT _dmarc.airguardwindows.com
+   (none; status 3)
+--- TXT _mta-sts.airguardwindows.com
+   (none; status 3)
+--- CNAME www.airguardwindows.com
+   www216.wixdns.net.
+--- A airguardwindows.com
+   23.236.62.147
+
+--- DKIM selectors tried (google, selector1, selector2, default, k1, k2, s1, s2, mail, dkim, smtp, mandrill, mxvault): none found</pre>
+<h3 style="margin-top:24px">F. Finding 5: Lighthouse mobile, home page, four runs</h3>
+<pre tabindex="0">Performance 65 to 70   LCP 6.2 s, 6.8 s, 9.5 s and 10.5 s (four runs)   CLS 0.003   Total weight 1.8 MB
+Accessibility 100   Best practices 100   SEO 100</pre>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">Sample by Oak &amp; Pine Web, not the official AirGuard site. This page is a private report and is not indexed.</div></footer></body></html>
