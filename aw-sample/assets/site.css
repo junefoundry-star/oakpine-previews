@@ -298,6 +298,6 @@ header.top.solid{position:relative}
 
 dl.spec.dk{border-top-color:var(--tx);margin-top:28px}
 .owner .spec dd{font-size:15.5px}
-@media (max-width:760px){.hero figcaption .long{display:none}}
+@media (max-width:760px){.hero figcaption .long,.ba .tag .long{display:none}}
 @media (max-width:340px){.proof .row{grid-template-columns:1fr}.proof .n:nth-child(odd){border-right:0;padding-right:0}.proof .n:nth-child(even){padding-left:0}}
 @media (max-width:760px){.hero .kick .k1{display:none}}
